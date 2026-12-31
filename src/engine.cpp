@@ -15,9 +15,19 @@ bool Engine::init(){
 }
 
 void Engine::run(){
-	SDL_Delay(2000);
-
-}
+	bool quit = false;
+	SDL_Event e;
+	while(!quit){
+		while(SDL_PollEvent(&e) !=0) {
+			if (e.type == SDL_QUIT) {
+				quit = true;		
+			}
+			if (e.type == SDL_KEYDOWN && e.key.keysym.sym == SDLK_ESCAPE) {
+				quit = true;
+			}
+		} 
+	}
+			}
 
 void Engine::cleanup(){
 	SDL_DestroyWindow(window_);
